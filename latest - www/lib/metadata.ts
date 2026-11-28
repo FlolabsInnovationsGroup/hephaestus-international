@@ -12,10 +12,13 @@ export function buildMetadata({
   title,
   description,
   path = "",
+  canonical = true,
 }: {
   title?: string;
   description?: string;
   path?: string;
+  /** false for the root layout, so error pages (404) do not inherit the homepage canonical. */
+  canonical?: boolean;
 }): Metadata {
   const pageTitle = title ?? seo.defaultTitle;
   const pageDescription = description ?? seo.defaultDescription;
@@ -25,7 +28,7 @@ export function buildMetadata({
     title: pageTitle,
     description: pageDescription,
     metadataBase: new URL(siteUrl),
-    alternates: { canonical: url },
+    ...(canonical ? { alternates: { canonical: url } } : {}),
     icons: {
       icon: [{ url: withBasePath(brandLogoPath), type: "image/svg+xml" }],
       shortcut: withBasePath(brandLogoPath),
@@ -43,7 +46,7 @@ export function buildMetadata({
           url: socialPreviewImage.src,
           width: socialPreviewImage.width,
           height: socialPreviewImage.height,
-          alt: siteConfig.name,
+          alt: `${siteConfig.name}, ${siteConfig.tagline}`,
         },
       ],
     },
@@ -51,7 +54,9 @@ export function buildMetadata({
       card: "summary_large_image",
       title: pageTitle,
       description: pageDescription,
-      images: [socialPreviewImage.src],
+      images: [
+        { url: socialPreviewImage.src, alt: `${siteConfig.name}, ${siteConfig.tagline}` },
+      ],
     },
   };
 }

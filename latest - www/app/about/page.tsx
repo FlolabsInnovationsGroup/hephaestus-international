@@ -6,8 +6,10 @@ import { ContentColumn } from "@/components/layout/content-column";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ProseParagraph, SectionHeading } from "@/components/ui/typography";
+import { JsonLd } from "@/components/seo/json-ld";
 import { aboutPage } from "@/content/site-content";
 import { buildMetadata } from "@/lib/metadata";
+import { pageJsonLd } from "@/lib/schema";
 import { type } from "@/lib/typography";
 
 export const metadata: Metadata = buildMetadata({
@@ -117,6 +119,15 @@ export default function AboutPage() {
         </Section>
       </main>
       <SiteFooter />
+      <JsonLd
+        data={pageJsonLd({
+          type: "AboutPage",
+          name: `${aboutPage.title} | Hephaestus International`,
+          description: aboutPage.description,
+          path: "/about",
+          trail: [{ name: aboutPage.title, path: "/about" }],
+        })}
+      />
     </>
   );
 }

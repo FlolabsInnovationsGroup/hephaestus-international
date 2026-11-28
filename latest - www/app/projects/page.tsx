@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ProseParagraph, SectionHeading } from "@/components/ui/typography";
+import { JsonLd } from "@/components/seo/json-ld";
 import { projectsPage } from "@/content/site-content";
 import {
   getProjectExternalHref,
@@ -13,6 +14,7 @@ import {
   getProjectsCatalogSorted,
 } from "@/lib/projects";
 import { buildMetadata } from "@/lib/metadata";
+import { pageJsonLd } from "@/lib/schema";
 import { type } from "@/lib/typography";
 
 export const metadata: Metadata = buildMetadata({
@@ -73,6 +75,15 @@ export default function ProjectsPage() {
         </Section>
       </main>
       <SiteFooter />
+      <JsonLd
+        data={pageJsonLd({
+          type: "CollectionPage",
+          name: `${projectsPage.title} | Hephaestus International`,
+          description: projectsPage.intro,
+          path: "/projects",
+          trail: [{ name: projectsPage.title, path: "/projects" }],
+        })}
+      />
     </>
   );
 }

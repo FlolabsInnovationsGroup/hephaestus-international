@@ -408,11 +408,10 @@ export function NameOriginsManuscript() {
               className={`${serif} text-[clamp(1.85rem,4.5vw,3.25rem)] uppercase leading-[1.05] tracking-[0.22em] text-balance text-brand-primary`}
               style={{ textShadow: TEXT_SHADOW_TITLE }}
             >
-              <span className="block">The origins</span>
-              <span className="mt-0.5 block text-[0.72em] tracking-[0.28em]">of the</span>
+              <span className="block">The origins</span>{" "}
+              <span className="mt-0.5 block text-[0.72em] tracking-[0.28em]">of the</span>{" "}
               <span className="mt-0.5 block">Name</span>
             </h2>
-            <span className="sr-only">{nameOrigins.title}</span>
             <ManuscriptDivider />
           </div>
         </ScrollReveal>

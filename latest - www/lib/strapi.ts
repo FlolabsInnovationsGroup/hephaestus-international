@@ -32,6 +32,8 @@ export type Internship = {
   summary?: string;
   description?: string;
   hubspotFormId?: string;
+  /** Strapi system timestamp (ISO 8601); used only for sitemap lastmod. */
+  updatedAt?: string;
 };
 
 const collection = process.env.STRAPI_INTERNSHIP_COLLECTION ?? "internships";
@@ -149,6 +151,7 @@ function mapEntry(raw: unknown, index: number): Internship | null {
     summary: stringOrUndefined(readField(obj, "summary")),
     description,
     hubspotFormId,
+    updatedAt: stringOrUndefined(readField(obj, "updatedAt")),
   });
 }
 

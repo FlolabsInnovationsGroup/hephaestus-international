@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Marcellus } from "next/font/google";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { JsonLd } from "@/components/seo/json-ld";
 import { buildMetadata } from "@/lib/metadata";
+import { siteJsonLd } from "@/lib/schema";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,7 +17,7 @@ const marcellus = Marcellus({
   weight: "400",
 });
 
-export const metadata: Metadata = buildMetadata({});
+export const metadata: Metadata = buildMetadata({ canonical: false });
 
 export default function RootLayout({
   children,
@@ -30,6 +32,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen antialiased">
         <ThemeProvider>{children}</ThemeProvider>
+        <JsonLd data={siteJsonLd()} />
       </body>
     </html>
   );

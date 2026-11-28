@@ -7,9 +7,11 @@ import { ContentColumn } from "@/components/layout/content-column";
 import { Card } from "@/components/ui/card";
 import { SectionCoverBackdrop } from "@/components/ui/section-image";
 import { ProseParagraph, SectionHeading } from "@/components/ui/typography";
+import { JsonLd } from "@/components/seo/json-ld";
 import { internshipsPage } from "@/content/site-content";
 import { internshipStatusClass, formatInternshipLocation, sortInternships } from "@/lib/internships-ui";
 import { buildMetadata } from "@/lib/metadata";
+import { pageJsonLd } from "@/lib/schema";
 import { siteImages } from "@/lib/site-images";
 import { getAllInternships } from "@/lib/strapi";
 import { type } from "@/lib/typography";
@@ -17,9 +19,12 @@ import { cardRadiusClass, glassTextClass, photoCoverOverlayStrongClass } from "@
 
 export const revalidate = 60;
 
+const metaDescription =
+  "Internship positions at Hephaestus International: learn, build and earn on real AI and robotics projects with FloLabs Innovations Group, on Lemnos, Greece, or remotely.";
+
 export const metadata: Metadata = buildMetadata({
   title: `${internshipsPage.title} | Hephaestus International`,
-  description: internshipsPage.intro,
+  description: metaDescription,
   path: "/internships",
 });
 
@@ -125,6 +130,15 @@ export default async function InternshipsPage() {
         </Section>
       </main>
       <SiteFooter />
+      <JsonLd
+        data={pageJsonLd({
+          type: "CollectionPage",
+          name: `${internshipsPage.title} | Hephaestus International`,
+          description: metaDescription,
+          path: "/internships",
+          trail: [{ name: internshipsPage.title, path: "/internships" }],
+        })}
+      />
     </>
   );
 }

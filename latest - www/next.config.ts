@@ -13,6 +13,13 @@ const nextConfig: NextConfig = {
     : {
         async redirects() {
           return [
+            // The default *.vercel.app production host duplicates the custom domain.
+            {
+              source: "/:path*",
+              has: [{ type: "host", value: "hephaestus-international.vercel.app" }],
+              destination: "https://www.hephaestus.international/:path*",
+              permanent: true,
+            },
             {
               source: "/blogs",
               destination: "/gallery",

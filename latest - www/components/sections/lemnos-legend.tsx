@@ -238,7 +238,7 @@ export function LemnosLegend() {
       <div className="absolute inset-0">
         <Image
           src={siteImages.lemnos.src}
-          alt={lemnos.title}
+          alt="Sun setting behind Mount Athos across the sea, seen from Lemnos"
           fill
           sizes="100vw"
           className="lemnos-legend__image object-cover object-[center_40%] md:object-[center_35%]"

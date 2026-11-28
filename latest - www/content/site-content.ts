@@ -344,8 +344,9 @@ export const closingCta = {
 
 export const seo = {
   defaultTitle: "Hephaestus International | Center of Excellence and Ethics",
+  /** Meta description only (not rendered on the page); facts from aboutPage.intro. */
   defaultDescription:
-    "From Origins to the Architecture of Intelligence. Be at the Center of the Future.",
+    "From origins to the architecture of intelligence: hands-on AI and robotics internships with FloLabs Innovations Group on Lemnos, Greece, or remotely worldwide.",
 } as const;
 
 /** About page copy: approved homepage themes plus experiential learning pathway context. */
@@ -635,7 +636,7 @@ export const galleryItems: readonly GalleryItem[] = [
       poster: withBasePath("/images/pillars-background.webp"),
       posterWidth: 1024,
       posterHeight: 682,
-      alt: "Connecting the Dots video series preview",
+      alt: "Rustic blacksmith workshop with tools and an anvil, preview for the Connecting the Dots video series",
     },
   },
   {
@@ -648,7 +649,7 @@ export const galleryItems: readonly GalleryItem[] = [
       src: withBasePath("/images/positioning.webp"),
       width: 800,
       height: 1200,
-      alt: "FloLabs Innovation on LinkedIn",
+      alt: "Molten metal ingots glowing in front of a golden circuit board",
     },
   },
 ] as const;

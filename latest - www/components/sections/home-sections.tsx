@@ -47,7 +47,7 @@ export function HeroSection() {
   return (
     <HeroBackdrop
       image={siteImages.heroBackground}
-      alt="Hephaestus International presentation hero"
+      alt="Classical marble temple facade with fluted columns and flaming bronze braziers at golden hour"
       priority
     >
       <div className="mx-auto w-full max-w-3xl text-center [&_h1]:[text-shadow:0_1px_2px_rgb(0_0_0_/_0.95),0_2px_10px_rgb(0_0_0_/_0.9),0_4px_28px_rgb(0_0_0_/_0.65)] [&_p]:[text-shadow:0_1px_2px_rgb(0_0_0_/_0.95),0_2px_8px_rgb(0_0_0_/_0.88),0_4px_20px_rgb(0_0_0_/_0.6)]">
@@ -104,7 +104,7 @@ export function PositioningSection() {
     <Section id="positioning" padding="none">
       <SectionImageSplit
         image={siteImages.positioning}
-        alt={positioning.title}
+        alt="Molten metal ingots glowing in front of a golden circuit board"
         overlay="heavy"
       >
         <SectionHeading
@@ -170,7 +170,7 @@ export function MappingLegacySection() {
     <Section id="mapping-legacy" padding="none">
       <SectionBackdrop
         image={siteImages.mappingLegacy}
-        alt={mappingLegacy.title}
+        alt="Parchment map linking Hephaestus International to Lemnos, Hephaestus, Alexandria and Hypatia"
         contentAlign="upper-center"
         contentClassName="pt-[4%] sm:pt-[5%] md:pt-[6%] lg:pt-[7%]"
         overlay="top"
